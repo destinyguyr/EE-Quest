@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>電機勇者 · EE Quest</title>
+<meta name="description" content="用選擇題和公式推導練習電子學與電磁學，連擊、護盾、錯題複習與好友對戰。">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./game/play.js"></script>
+</head>
+<body>
+<p id="loading" class="wrap">請用 Node.js 24 執行 node server.mjs，再開啟 http://127.0.0.1:8080/ 。</p>
+
+<header><div class="wrap bar">
+<div class="logo"><svg viewBox="0 0 36 40"><path stroke="#192943" stroke-width="2.5" fill="#ffce36" d="M17 2H32V7H28V12H24V16H32V21H28V25H24V29H19V33H14V37H8V32H11V26H14V22H4V16H8V11H12V6H17Z"/><path fill="#fff39b" d="M17 5H26V8H18V12H14V16H10V13H13V9H17Z"/></svg><div>電機勇者<small>EE QUEST</small></div></div>
+<nav class="tabs" aria-label="選擇科目"><button id="e0" data-icon="chip">電子學</button><button id="e1" data-icon="wave">電磁學</button></nav>
+<div class="utils"><button class="pill" id="map" data-icon="map">玩法</button><button class="pill" id="book" data-icon="book">錯題本<span id="num" class="num" hidden></span></button><button class="pill icon" id="help" aria-label="玩法與輸入說明" data-icon="help"></button></div>
+</div></header>
+<main class="wrap">
+<div id="duelbar"><button id="duelOpen" data-icon="sword">好友對戰</button><span id="duelLabel">1 對 1　開房或輸入房號</span><div class="gameSound"><button id="effects" title="音效" data-icon="sound"></button></div><button id="changeHero" type="button" aria-label="換角色"><canvas width="64" height="56" id="avatar" aria-hidden="true"></canvas>換角色</button><button id="exitRoom" hidden>離開房間</button></div>
+<div class="arena" aria-label="對戰場地"><canvas id="world" aria-hidden="true"></canvas>
+<div class="hp hero"><div class="space"><span id="heroName">電機勇者</span><small id="lv">Lv.01</small></div><div id="hp" class="hearts"></div></div>
+<div class="center"><strong id="stage"></strong><span id="combo"></span></div>
+<div class="hp foe"><div class="space"><span id="enemy"></span><small id="left"></small></div><div id="energy" class="energy"></div></div>
+<div id="fx"></div></div>
+<section class="sheet" id="roomPanel" hidden></section>
+<section id="rush" class="sheet" hidden></section><div class="sheet" id="solo" hidden>
+<section class="question"><div class="info"><div class="meta"><span class="tag" id="subject"></span><span id="progress"></span></div><h1 id="title"></h1><p id="desc" class="desc"></p></div><div id="diag" class="diag"></div></section>
+<section class="work">
+<div class="stepRow"><div class="row"><span class="stepBadge" id="step"></span><div class="dots" id="dots"></div></div><div class="row"><button class="quiet" id="prev" data-icon="history">前面步驟</button><button class="hintButton" id="hint" data-icon="bulb">提示</button></div></div>
+<div id="trail" class="trail" hidden></div>
+<div id="ask" class="ask"></div>
+<div id="hintText" class="note" hidden></div>
+<form id="form" novalidate><div class="inputLine">
+<label class="field"><span class="lhs" id="lhs"></span><input inputmode="text" maxlength="180" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" id="entry" aria-label="輸入公式右式" placeholder="輸入等號右邊的公式"></label>
+<button class="primary" type="submit" id="hit" data-icon="sword">攻擊</button></div>
+<div class="eq preview" id="preview" hidden></div>
+<div class="keys" id="keys"></div>
+<div class="tools"><span class="tiny">可點符號或用鍵盤輸入，按 Enter 送出</span><button class="quiet" type="button" id="syntax" data-icon="keyboard">公式怎麼打</button><button class="quiet" id="peek" type="button" data-icon="eye">看這步解答</button></div></form>
+<div id="msg" role="status" aria-live="polite"></div>
+<div class="answerFoot" id="nextRow" hidden><button class="primary" id="next"></button></div>
+</section></div>
+<div class="under"><span id="status"></span><button id="reset" data-icon="again">本關重來</button></div>
+</main>
+<dialog id="dialog"><div class="dialogTitle"><h2 id="modalTitle"></h2><button id="close" aria-label="關閉">×</button></div><div id="modal" class="body"></div></dialog>
+</body></html>

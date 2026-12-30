@@ -1,0 +1,13 @@
+{
+  "name": "ee-quest",
+  "description": "Traditional Chinese electronics and electromagnetics practice game",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node tests/questions.mjs && node tests/duel.mjs && node tests/http.mjs"
+  }
+}
